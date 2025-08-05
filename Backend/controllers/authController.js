@@ -6,7 +6,7 @@ require('dotenv').config();
 // Function to handle user registration (SignUp)
 const registerUser = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, role } = req.body; // role added
 
     // Check if user already exists
     const existingUser = await User.findByEmail(email);
@@ -19,7 +19,7 @@ const registerUser = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, salt);
 
     // Save user to database
-    const newUser = await User.createUser(name, email.toLowerCase(), hashedPassword);
+    const newUser = await User.createUser(name, email.toLowerCase(), hashedPassword, role); // role passed
 
     res.status(201).json({ message: 'User registered successfully!' });
   } catch (error) {
@@ -46,14 +46,13 @@ const loginUser = async (req, res) => {
     }
 
     // Generate JWT token
-    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '1h' });
+    const token = jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '1h' }); // role added to token
 
-    res.json({ token, user: { id: user.id, name: user.name, email: user.email } });
+    res.json({ token, user: { id: user.id, name: user.name, email: user.email, role: user.role } }); // role returned
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: 'Server error' });
   }
 };
-
 
 module.exports = { registerUser, loginUser };

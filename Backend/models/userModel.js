@@ -14,14 +14,14 @@ const User = {
     });
   },
 
-  createUser: (name, email, password) => {
+  createUser: (name, email, password, role) => {
     return new Promise((resolve, reject) => {
-      const sql = 'INSERT INTO users (name, email, password) VALUES (?, ?, ?)';
-      mysql.query(sql, [name, email, password], (err, result) => {
+      const sql = 'INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)';
+      mysql.query(sql, [name, email, password, role], (err, result) => {
         if (err) {
           reject(err);
         } else {
-          resolve({ id: result.insertId, name, email });
+          resolve({ id: result.insertId, name, email, role });
         }
       });
     });

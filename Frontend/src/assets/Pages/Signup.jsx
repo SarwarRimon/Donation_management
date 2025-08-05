@@ -5,6 +5,7 @@ const SignUp = () => {
     name: "",
     email: "",
     password: "",
+    role: "donor", // default role
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -19,7 +20,7 @@ const SignUp = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError(null); // Reset error before making the request
+    setError(null);
 
     try {
       const response = await fetch("http://localhost:5000/api/auth/signup", {
@@ -34,7 +35,7 @@ const SignUp = () => {
 
       if (response.ok) {
         setIsSubmitted(true);
-        setFormData({ name: "", email: "", password: "" });
+        setFormData({ name: "", email: "", password: "", role: "donor" });
       } else {
         setError(data.message || "Registration failed");
       }
@@ -44,8 +45,8 @@ const SignUp = () => {
   };
 
   return (
-    <section className="flex items-center justify-center min-h-screen bg-gray-100">
-      <div className="w-full max-w-md bg-white p-8 rounded-lg shadow-lg">
+    <section className="flex items-center justify-center min-h-screen bg-gradient-to-r from-purple-200 to-blue-200">
+      <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-2xl">
         <h2 className="text-3xl font-bold text-center text-blue-600 mb-6">
           Sign Up
         </h2>
@@ -94,6 +95,21 @@ const SignUp = () => {
               required
               className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"
             />
+          </div>
+          <div className="mb-6">
+            <label className="block text-lg font-semibold text-blue-700">
+              Role
+            </label>
+            <select
+              name="role"
+              value={formData.role}
+              onChange={handleChange}
+              className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"
+              required
+            >
+              <option value="donor">Donor</option>
+              <option value="helpseeker">Helpseeker</option>
+            </select>
           </div>
           <button
             type="submit"
